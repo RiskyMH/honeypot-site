@@ -36,7 +36,7 @@ function RouteComponent() {
           Any message sent in the honeypot channel triggers the flow. Slash command actions are attributed to the user; other bot messages are ignored.
         </DocsStep>
         <DocsStep step="3" title="Optional DM is sent">
-          The bot attempts to DM the user first (unless “No DM” is enabled).
+          The bot attempts to DM the user first (unless “DM Member” is disabled).
         </DocsStep>
         <DocsStep step="4" title="Action runs">
           Softban = ban then unban to remove recent messages. Ban = permanent ban.

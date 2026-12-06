@@ -18,7 +18,7 @@ import { buildHead } from '@/lib/utils'
 import { GITHUB_REPO_URL, APP_URL } from '@/lib/constants'
 
 const title = 'Configuration - Honeypot'
-const description = 'Low-level controls for channels, actions, experiments, and messages in the Honeypot Discord bot.'
+const description = 'Low-level controls for channels, actions, options, experiments, and messages in the Honeypot Discord bot.'
 const url = `${APP_URL}/docs/configuration`
 
 export const Route = createFileRoute('/docs/configuration')({
@@ -28,7 +28,7 @@ export const Route = createFileRoute('/docs/configuration')({
 
 function RouteComponent() {
   return <DocsLayout>
-    <DocsTitle title="Configuration" description="Low-level controls for channels, actions, experiments, and messages." />
+    <DocsTitle title="Configuration" description="Low-level controls for channels, actions, options, experiments, and messages." />
 
     <DocsSection title="/honeypot modal">
       <DocsP>Use <DocsInlineCode>/honeypot</DocsInlineCode> to configure core behavior. These values are stored per-server.</DocsP>
@@ -50,27 +50,44 @@ function RouteComponent() {
         hint={<>Softban is default. It bans then unbans to remove recent messages.</>}
       />
       <DocsKeyValue
+        label="Options"
+        value={<>General options to enhance member experience.</>}
+        hint={<>See Options table below.</>}
+      />
+      <DocsKeyValue
         label="Experiments"
         value={<>Optional switches for extra behavior at catching & preventing spam better.</>}
-        hint={<>See below table for options.</>}
+        hint={<>See Experiments table below.</>}
       />
 
+      <DocsSubheading title="Options" />
+      <DocsP>General options to enhance member experience. All are recommended to be enabled.</DocsP>
+      <DocsTable
+        headers={['Option', 'What it does', 'Notes']}
+        rows={[
+          [<>Forward Message</>, 'Send the incriminating message to the log channel.', 'Helps you review what messages were sent.'],
+          [<>Reinvite</>, 'Include an invite link in the DM so users can rejoin.', <>Helpful to legitimate members. Requires <DocsInlineCode>DM Member</DocsInlineCode> to be enabled.</>],
+          [<>Timeout Too</>, 'Timeout users (for 1hr) to limit their activity on rejoin.', 'This timeout should still apply when they rejoin.'],
+          [<>☑️ Warning Message</>, 'Send a warning message in the #honeypot channel.', 'Default enabled. Uncheck to remove the warning post from the honeypot channel.'],
+          [<>☑️ DM Member</>, 'Send a DM to the user that they triggered the honeypot.', 'Default enabled. Uncheck if you prefer silence.'],
+        ]}
+      />
+      <DocsP><strong>Legend:</strong> ☑️ default enabled</DocsP>
+      <DocsCallout tone="warn" title="Permissions">
+        Some options require additional permissions - the bot will let you know if anything is missing.
+      </DocsCallout>
+
       <DocsSubheading title="Experiments" />
-      <DocsP>Optional switches for extra behavior. Most can be enabled together.</DocsP>
+      <DocsP>Optional switches for extra behavior at catching & preventing spam better. Most can be enabled together.</DocsP>
       <DocsTable
         headers={['Experiment', 'What it does', 'Notes']}
         rows={[
-          [<>Forward Message</>, 'Send the incriminating message to the log channel.', 'Helps you review what messages were sent.'],
-          [<>💡 Reinvite</>, 'Include an invite link in the DM so users can rejoin.', 'Helpful to legitimate members.'],
-          [<>No Warning Msg</>, 'Removes the warning post from the honeypot channel.', 'Use when you want the trap to look empty.'],
-          [<>No DM</>, 'Skips DMing the user after they trigger.', 'Use if you prefer silence.'],
+          [<>💡 Only More Recent Delete</>, 'Only delete last 15min of messages (instead of 1hr).', 'Should be less jarring to message history.'],
           [<>Channel Warmer</>, 'Posts a daily message to keep the honeypot active.', 'Helps the channel look “alive”.'],
           [<>Random Channel Name</>, <>Renames the honeypot channel daily. <DocsLink href={`${GITHUB_REPO_URL}/blob/main/src/utils/random-channel-names.yaml`}>See the name list</DocsLink>.</>, 'Avoid predictable names.'],
           [<>Random Channel Name (Chaos)</>, 'Renames with random characters daily.', 'Best against blacklist bots.'],
-          [<>⚙️ Recreate Channel</>, 'Remake the honeypot channel (every day).', 'Channel gets replaced to have a new ID - messages are not preserved.'],
-          [<>Timeout First</>, 'Timeouts the user for 1 hour before banning/softbanning.', 'This timeout should still apply when they rejoin.'],
-          [<>💡 Only More Recent Delete</>, 'Only deletes the last 15 minutes of messages instead of 1 hour.', 'Should be less jarring to message history.'],
           [<>💡 Many Honeypots</>, 'Allows selection of multiple honeypot channels.', 'Requires modal submit and re-open to add them.'],
+          [<>⚙️ Recreate Channel</>, 'Remake the honeypot channel (every day).', 'Channel gets replaced to have a new ID - messages are not preserved.'],
           [<>⚙️ Ensure Message Deletion</>, 'Search & delete leftover messages from moderated users 2 min after moderation.', <>May fix issues when the Discord ban <DocsLink href="https://github.com/discord/discord-api-docs/issues/8360">doesn't fully clean up messages</DocsLink>.</>],
         ]}
       />
@@ -105,7 +122,7 @@ function RouteComponent() {
           [<DocsInlineCode>{'{{server:name:linked}}'}</DocsInlineCode>, 'DM', 'Server name linked to its Discord discovery page (if applicable).'],
           [<DocsInlineCode>{'{{server:public-link}}'}</DocsInlineCode>, 'DM', 'Link to the server\'s public discovery page (if applicable).'],
           [<DocsInlineCode>{'{{honeypot:channel:link}}'}</DocsInlineCode>, 'DM', 'Link to the honeypot channel message.'],
-          [<DocsInlineCode>{'{{reinvite:link}}'}</DocsInlineCode>, 'DM', 'Invite link to rejoin the server (requires Reinvite experiment).'],
+          [<DocsInlineCode>{'{{reinvite:link}}'}</DocsInlineCode>, 'DM', 'Invite link to rejoin the server (requires Reinvite option).'],
           [<DocsInlineCode>{'{{user:mention}}'}</DocsInlineCode>, 'DM, Log', 'Mentions the user.'],
           [<DocsInlineCode>{'{{user:id}}'}</DocsInlineCode>, 'Log', 'Raw user ID.'],
           [<DocsInlineCode>{'{{user:name}}'}</DocsInlineCode>, 'Log', 'User\'s username.'],
