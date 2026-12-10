@@ -28,8 +28,15 @@ function RouteComponent() {
 
     <DocsP>
       Honeypot is built on the work of several open-source projects, as well as the Discord API
-      and third-party artwork. This page credits the software and assets that make up the project
-      and briefly explains how they are used.
+      and third-party artwork. This page credits the main stack and briefly explains how it is
+      used. It is not an exhaustive list of every package in{' '}
+      <DocsLink href="https://github.com/RiskyMH/honeypot/blob/main/bun.lock">
+        <DocsInlineCode>bun.lock</DocsInlineCode>
+      </DocsLink>{' '}
+      or{' '}
+      <DocsLink href="https://github.com/RiskyMH/discord-proxy/blob/main/Cargo.lock">
+        <DocsInlineCode>Cargo.lock</DocsInlineCode>
+      </DocsLink>.
     </DocsP>
     <DocsP>
       The bot&apos;s own source code is on{' '}
@@ -39,10 +46,10 @@ function RouteComponent() {
 
     <DocsSection title="Discord">
       <DocsP>
-        Discord is the platform Honeypot integrates with. The bot communicates with it through 
-        both the Discord REST API, for operations such as managing channels, messages, and bans. 
-        As well as the Discord Gateway, for receiving real-time events such as message creates.
-        See the official{' '}
+        <DocsLink href="https://discord.com/">Discord</DocsLink> is the platform Honeypot
+        integrates with. The bot uses Discord&apos;s REST API and Gateway, with connections
+        handled directly in self-hosted deployments and through a local proxy in the hosted
+        deployment. See the{' '}
         <DocsLink href="https://docs.discord.com/developers/intro">
           Discord developer documentation
         </DocsLink>.
@@ -50,9 +57,7 @@ function RouteComponent() {
 
       <DocsSubheading title="Discord libraries" />
       <DocsP>
-        Honeypot does not use the all-in-one <DocsInlineCode>discord.js</DocsInlineCode>{' '}
-        client. Instead, it uses these lower-level packages directly. All are maintained as part
-        of the{' '}
+        Honeypot uses these lower-level packages from the{' '}
         <DocsLink href="https://discord.js.org">
           discord.js project
         </DocsLink>
@@ -60,21 +65,53 @@ function RouteComponent() {
       </DocsP>
       <DocsChecklist>
         <DocsChecklistItem>
-          <DocsInlineCode>@discordjs/core</DocsInlineCode> (Apache-2.0) 
-          - Discord API functionality used by Honeypot.
+          <DocsLink href="https://github.com/discordjs/discord.js/tree/main/packages/core">
+            <DocsInlineCode>@discordjs/core</DocsInlineCode>
+          </DocsLink>{' '}
+          (Apache-2.0) - Typed REST and Gateway client layer.
         </DocsChecklistItem>
         <DocsChecklistItem>
-          <DocsInlineCode>@discordjs/rest</DocsInlineCode> (Apache-2.0) 
-          - REST transport, request handling, errors and rate limits.
+          <DocsLink href="https://github.com/discordjs/discord-api-types">
+            <DocsInlineCode>discord-api-types</DocsInlineCode>
+          </DocsLink>{' '}
+          (MIT) - TypeScript definitions for Discord API routes, events, and permissions.
+        </DocsChecklistItem>
+      </DocsChecklist>
+      <DocsP>Self-hosted deployments additionally use:</DocsP>
+      <DocsChecklist>
+        <DocsChecklistItem>
+          <DocsLink href="https://github.com/discordjs/discord.js/tree/main/packages/rest">
+            <DocsInlineCode>@discordjs/rest</DocsInlineCode>
+          </DocsLink>{' '}
+          (Apache-2.0) - REST requests and rate-limit handling.
         </DocsChecklistItem>
         <DocsChecklistItem>
-          <DocsInlineCode>@discordjs/ws</DocsInlineCode> (Apache-2.0) 
-          - Gateway WebSocket connections, including the sharded deployment. 
+          <DocsLink href="https://github.com/discordjs/discord.js/tree/main/packages/ws">
+            <DocsInlineCode>@discordjs/ws</DocsInlineCode>
+          </DocsLink>{' '}
+          (Apache-2.0) - Gateway WebSocket connections.
+        </DocsChecklistItem>
+      </DocsChecklist>
+
+      <DocsSubheading title="Gateway and rate-limit proxy" />
+      <DocsP>
+        The hosted deployment routes Discord traffic through{' '}
+        <DocsLink href="https://github.com/RiskyMH/discord-proxy">discord-proxy</DocsLink>,
+        a Rust proxy maintained alongside Honeypot and licensed under MIT. It uses these
+        packages from <DocsLink href="https://twilight.rs/">Twilight</DocsLink>:
+      </DocsP>
+      <DocsChecklist>
+        <DocsChecklistItem>
+          <DocsLink href="https://github.com/twilight-rs/twilight/tree/main/twilight-gateway">
+            <DocsInlineCode>twilight-gateway</DocsInlineCode>
+          </DocsLink>{' '}
+          (ISC) - Gateway connections and sharding.
         </DocsChecklistItem>
         <DocsChecklistItem>
-          <DocsInlineCode>discord-api-types</DocsInlineCode> (MIT) - 
-          Provides the TypeScript definitions for Discord API routes, events, 
-          and permissions that the bot and the packages above build on.
+          <DocsLink href="https://github.com/twilight-rs/twilight/tree/main/twilight-http-ratelimiting">
+            <DocsInlineCode>twilight-http-ratelimiting</DocsInlineCode>
+          </DocsLink>{' '}
+          (ISC) - REST rate limiting.
         </DocsChecklistItem>
       </DocsChecklist>
     </DocsSection>
@@ -89,7 +126,7 @@ function RouteComponent() {
       </DocsP>
       <DocsP>
         The hosted bot is packaged and run with{' '}
-        <DocsLink href="https://www.docker.com">Docker</DocsLink>.
+        <DocsLink href="https://www.docker.com">Docker</DocsLink> (Apache-2.0).
       </DocsP>
     </DocsSection>
 
@@ -104,9 +141,10 @@ function RouteComponent() {
 
       <DocsSubheading title="Redis" />
       <DocsP>
-        <DocsLink href="https://redis.io">Redis</DocsLink> (RSALv2, SSPLv1, or AGPLv3 -{' '}
-        <DocsLink href="https://redis.io/legal/licenses/">license information</DocsLink>) is used
-        for communication and state between processes: event queues and cached data.
+        <DocsLink href="https://redis.io">Redis</DocsLink> (see{' '}
+        <DocsLink href="https://redis.io/legal/licenses/">license information</DocsLink>) is
+        used mainly to keep shared state fresh across processes: caching and lightweight
+        pub/sub.
       </DocsP>
     </DocsSection>
 
@@ -116,7 +154,7 @@ function RouteComponent() {
         <DocsLink href="https://github.com/microsoft/fluentui-emoji">
           Microsoft Fluent Emoji
         </DocsLink>
-        , © Microsoft Corporation, licensed under the MIT License.
+        , © Microsoft Corporation, licensed under MIT.
       </DocsP>
     </DocsSection>
 
