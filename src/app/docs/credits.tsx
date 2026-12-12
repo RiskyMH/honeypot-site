@@ -158,6 +158,19 @@ function RouteComponent() {
       </DocsP>
     </DocsSection>
 
+    <DocsSection title="Idea">
+      <DocsP>
+        Thanks to <DocsLink href="https://github.com/rafaelalmeidatk">Rafael Almeida</DocsLink>{' '}
+        for the inspiration behind Honeypot. His implementation in the{' '}
+        <DocsLink href="https://discord.gg/nextjs">Next.js Discord</DocsLink> server's
+        custom bot (added in{' '}
+        <DocsLink href="https://github.com/rafaelalmeidatk/nextjs-discord-bot-1/commit/a4dfad31c275dca36331be979ba88e1993e6bf7e">
+          this commit
+        </DocsLink>
+         ), inspired me to build Honeypot.
+      </DocsP>
+    </DocsSection>
+
     <DocsSection title="Sponsors">
       <DocsP>
         Honeypot is developed and maintained by{' '}
