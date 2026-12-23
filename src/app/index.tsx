@@ -54,7 +54,6 @@ export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
       ...head.meta,
-      { name: 'og:type', content: 'website' },
       { name: 'keywords', content: 'discord bot, spam protection, anti-spam, moderation bot, honeypot' },
       { name: 'robots', content: 'index, follow, max-image-preview:large' },
     ],
