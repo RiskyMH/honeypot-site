@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://honeypot.riskymh.dev/</loc>
+    <image:image>
+      <image:loc>https://honeypot.riskymh.dev/honeypot.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://honeypot.riskymh.dev/honeypot.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://honeypot.riskymh.dev/docs</loc>
@@ -23,6 +32,15 @@
   </url>
   <url>
     <loc>https://honeypot.riskymh.dev/docs/setup-guide</loc>
+    <image:image>
+      <image:loc>https://honeypot.riskymh.dev/docs/dm-message.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://honeypot.riskymh.dev/docs/honeypot-channel.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://honeypot.riskymh.dev/docs/honeypot-modals.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://honeypot.riskymh.dev/docs/tips</loc>

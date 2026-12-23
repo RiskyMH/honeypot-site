@@ -88,10 +88,12 @@ export function HeroPot({
         >
           <img
             src="/honeypot.svg"
-            alt=""
+            srcSet="/honeypot.svg 1x, /honeypot.png 0.5x"
+            alt="🍯 Honeypot Logo"
             width={width}
             height={height}
             className={imgClassName}
+            style={{ color: "transparent" }}
           />
         </span>
       </button>
