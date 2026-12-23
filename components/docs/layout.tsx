@@ -200,13 +200,13 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           </HoverCard>
 
           {/* Navigation */}
-          <nav className="space-y-6">
+          <nav aria-label="Documentation" className="space-y-6">
             {sidebarNav.map((section, idx) => (
               <div key={idx}>
                 {section.title && (
-                  <h3 className="mb-2 px-3 text-sm font-semibold text-foreground/70">
+                  <p className="mb-2 px-3 text-sm font-semibold text-foreground/70">
                     {section.title}
-                  </h3>
+                  </p>
                 )}
                 <ul className="space-y-1">
                   {section.items.map((item) => (
@@ -292,10 +292,10 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
                     {"The bot that shouldn't need to exist."}
                   </p>
                 </div>
-                <div>
-                  <h4 className="mb-3 text-sm font-semibold text-foreground">
+                <nav aria-labelledby="docs-footer-resources">
+                  <h2 id="docs-footer-resources" className="mb-3 text-sm font-semibold text-foreground">
                     Resources
-                  </h4>
+                  </h2>
                   <ul className="space-y-2 text-sm text-muted-foreground">
                     <li>
                       <a href={DISCORD_APP_DIRECTORY_URL} target="_blank" className="hover:text-foreground">
@@ -318,11 +318,11 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
                       </a>
                     </li>
                   </ul>
-                </div>
-                <div>
-                  <h4 className="mb-3 text-sm font-semibold text-foreground">
+                </nav>
+                <nav aria-labelledby="docs-footer-documentation">
+                  <h2 id="docs-footer-documentation" className="mb-3 text-sm font-semibold text-foreground">
                     Documentation
-                  </h4>
+                  </h2>
                   <ul className="space-y-2 text-sm text-muted-foreground">
                     <li>
                       <Link to="/docs" className="hover:text-foreground">
@@ -345,9 +345,9 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
                       </Link>
                     </li>
                   </ul>
-                </div>
-                <div>
-                  <h4 className="mb-3 text-sm font-semibold text-foreground">Legal</h4>
+                </nav>
+                <nav aria-labelledby="docs-footer-legal">
+                  <h2 id="docs-footer-legal" className="mb-3 text-sm font-semibold text-foreground">Legal</h2>
                   <ul className="space-y-2 text-sm text-muted-foreground">
                     <li>
                       <Link to="/docs/legal/privacy" className="hover:text-foreground">
@@ -365,7 +365,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
                       </Link>
                     </li>
                   </ul>
-                </div>
+                </nav>
                 <div className="max-sm:hidden text-right text-xs text-muted-foreground">
                   <p>&copy; {new Date().getFullYear()} RiskyMH.</p>
                   <p>Open Sourced under AGPL-3.0.</p>
@@ -408,13 +408,13 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <nav className="space-y-6">
+            <nav aria-label="Documentation" className="space-y-6">
               {sidebarNav.map((section, idx) => (
                 <div key={idx}>
                   {section.title && (
-                    <h3 className="mb-2 px-3 text-sm font-semibold text-foreground/70">
+                    <p className="mb-2 px-3 text-sm font-semibold text-foreground/70">
                       {section.title}
-                    </h3>
+                    </p>
                   )}
                   <ul className="space-y-1">
                     {section.items.map((item) => (

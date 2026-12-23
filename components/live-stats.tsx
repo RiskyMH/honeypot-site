@@ -73,8 +73,13 @@ export function LiveStats() {
                 <div className="size-3 rounded-full bg-chart-1" />
               </div>
             </div>
-            <p className="sr-only">Triggered Server means a server that has had at least 1 ban issued in the time period</p>
-            <div className="h-70 w-full">
+            <p id="triggered-server-note" className="sr-only">Triggered Server means a server that has had at least 1 ban issued in the time period</p>
+            <div
+              role="img"
+              aria-label="Line chart of daily bans issued and triggered servers"
+              aria-describedby="triggered-server-note"
+              className="h-70 w-full"
+            >
               <Suspense>
                 <LiveStatsChart data={chartData} />
               </Suspense>

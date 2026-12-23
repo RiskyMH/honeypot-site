@@ -262,14 +262,14 @@ const TableOfContents = memo(function TableOfContents({ sections }: { sections: 
     <aside className="hidden space-y-4 lg:block lg:self-start lg:sticky lg:top-24 ">
       <div className="rounded-xl border border-border bg-card max-h-[calc(100vh-8rem)] overflow-auto">
         <div className="sticky top-0 bg-card p-4 -mb-2">
-          <p className="text-sm font-semibold text-foreground ">
+          <p id="toc-heading" className="text-sm font-semibold text-foreground ">
             On this page
           </p>
           <div className="mt-3 h-1 overflow-hidden rounded-full bg-border/80" aria-hidden="true">
             <div className="toc-progress h-full origin-left rounded-full bg-primary" />
           </div>
         </div>
-        <nav className="mt-3 space-y-0.5 px-4">
+        <nav aria-labelledby="toc-heading" className="mt-3 space-y-0.5 px-4">
           {renderSectionLinks(sections, activeSectionId)}
         </nav>
         <div className="pt-2 bottom-0 sticky bg-card p-4 ">

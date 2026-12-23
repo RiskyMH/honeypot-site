@@ -59,10 +59,10 @@ export function Footer() {
           </div>
 
           {/* Resources */}
-          <div>
-            <h4 className="mb-4 text-sm font-semibold text-foreground">
+          <nav aria-labelledby="footer-resources">
+            <h2 id="footer-resources" className="mb-4 text-sm font-semibold text-foreground">
               Resources
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {resourceLinks.map((link) => (
                 <li key={link.label}>
@@ -76,13 +76,13 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Legal */}
-          <div>
-            <h4 className="mb-4 text-sm font-semibold text-foreground">
+          <nav aria-labelledby="footer-legal">
+            <h2 id="footer-legal" className="mb-4 text-sm font-semibold text-foreground">
               Legal
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {legalLinks.map((link) => (
                 <li key={link.label}>
@@ -95,13 +95,13 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* other links to include, but not displayed */}
-          <div className="max-10xl:hidden">
-            <h4 className="mb-4 text-sm font-semibold text-foreground">
+          <nav aria-labelledby="footer-find-us" className="max-10xl:hidden">
+            <h2 id="footer-find-us" className="mb-4 text-sm font-semibold text-foreground">
               Find Us On
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {otherLinks.map((link) => (
                 <li key={link.label}>
@@ -115,15 +115,15 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Stay Updated */}
           <div className="col-span-2 sm:col-span-1">
             {isRecoveryGuide ? (
               <>
-                <h4 className="mb-4 text-sm font-semibold text-foreground">
+                <h2 className="mb-4 text-sm font-semibold text-foreground">
                   We can&apos;t unban you
-                </h4>
+                </h2>
                 <p className="mb-4 text-sm text-muted-foreground">
                   Honeypot bans come from the server you posted in. <strong className="font-semibold">Contact that server&apos;s moderators</strong>, not our support server.
                 </p>
@@ -140,9 +140,9 @@ export function Footer() {
               </>
             ) : (
               <>
-                <h4 className="mb-4 text-sm font-semibold text-foreground">
+                <h2 className="mb-4 text-sm font-semibold text-foreground">
                   Stay Updated
-                </h4>
+                </h2>
                 <p className="mb-4 text-sm text-muted-foreground">
                   Join our support server for updates, announcements, and help.
                 </p>

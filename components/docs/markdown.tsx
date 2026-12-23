@@ -37,11 +37,12 @@ export function DocsTitle({ title, description }: { title: string, description?:
 }
 
 export function DocsSection({ title, children, id }: { title: string, children: React.ReactNode, id?: string }) {
+    const sectionId = id || hashify(title)
     return (
-        <section className="mb-12 scroll-mt-20" id={id || hashify(title)}>
-            <h2 className="mb-3 text-2xl font-bold text-foreground group/title">
+        <section className="mb-12" aria-labelledby={sectionId}>
+            <h2 id={sectionId} className="mb-3 scroll-mt-20 text-2xl font-bold text-foreground group/title">
                 {title}
-                <TitleHashLinkIcon hash={id || hashify(title)} />
+                <TitleHashLinkIcon hash={sectionId} />
             </h2>
             {children}
         </section>
@@ -186,16 +187,16 @@ export function DocsCallout({ tone = "note", title, children }: { tone?: Callout
 
 export function DocsStepList({ children }: { children: React.ReactNode }) {
     return (
-        <div className="mb-6 space-y-3">
+        <ol className="mb-6 list-none space-y-3 p-0">
             {children}
-        </div>
+        </ol>
     );
 }
 
 export function DocsStep({ step, title, children }: { step: string; title: string; children: React.ReactNode }) {
     return (
-        <div className="flex gap-4 rounded-lg border border-border bg-card p-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary shrink-0">
+        <li className="flex gap-4 rounded-lg border border-border bg-card p-4">
+            <div aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary shrink-0">
                 {step}
             </div>
             <div>
@@ -204,7 +205,7 @@ export function DocsStep({ step, title, children }: { step: string; title: strin
                     {children}
                 </div>
             </div>
-        </div>
+        </li>
     );
 }
 
@@ -217,7 +218,7 @@ export function DocsTable({ headers, rows, mobileFullTable = false }: { headers:
                     <thead>
                         <tr className="border-b border-border bg-surface text-left text-xs uppercase tracking-wide text-foreground/70">
                             {headers.map((header) => (
-                                <th key={header} className="px-4 py-3 font-semibold">
+                                <th key={header} scope="col" className="px-4 py-3 font-semibold">
                                     {header}
                                 </th>
                             ))}
