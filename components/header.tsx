@@ -79,7 +79,7 @@ export function Header() {
               href={DISCORD_BOT_INVITE_URL}
               target="_blank"
             >
-              Invite Bot
+              Invite <span className="sr-only">Honeypot</span> Bot
             </a>
           </Button>
           <DropdownMenu>
