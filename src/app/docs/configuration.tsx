@@ -67,7 +67,7 @@ function RouteComponent() {
           [<>Forward Message</>, 'Send the incriminating message to the log channel.', 'Helps you review what messages were sent.'],
           [<>Reinvite</>, 'Include an invite link in the DM so users can rejoin.', <>Helpful to legitimate members. Requires <DocsInlineCode>DM Member</DocsInlineCode> to be enabled.</>],
           [<>Timeout Too</>, 'Timeout users (for 1hr) to limit their activity on rejoin.', 'This timeout should still apply when they rejoin.'],
-          [<>☑️ Warning Message</>, 'Send a warning message in the #honeypot channel.', 'Default enabled. Uncheck to remove the warning post from the honeypot channel.'],
+          [<>☑️ Warning Embed</>, 'Send a warning message in the #honeypot channel.', 'Default enabled. Uncheck to remove the warning post from the honeypot channel.'],
           [<>☑️ DM Member</>, 'Send a DM to the user that they triggered the honeypot.', 'Default enabled. Uncheck if you prefer silence.'],
         ]}
       />
