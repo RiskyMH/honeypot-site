@@ -144,7 +144,7 @@ export function Footer() {
                   Stay Updated
                 </h2>
                 <p className="mb-4 text-sm text-muted-foreground">
-                  Join our support server for updates, announcements, and help.
+                  Join our support server for updates, announcements, and help<span className="sr-only"> with the Honeypot Bot for Discord</span>.
                 </p>
                 <Button
                   variant="outline"

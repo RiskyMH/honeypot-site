@@ -73,7 +73,7 @@ export function Header() {
           <Button
             size="sm"
             asChild
-            className="bg-primary text-primary-foreground hover:bg-primary/90"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 gap-1"
           >
             <a
               href={DISCORD_BOT_INVITE_URL}

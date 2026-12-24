@@ -39,7 +39,7 @@ export function Features() {
     <section id="features" className="py-16 md:py-24">
       <div className="container mx-auto px-4">
         <h2 className="mb-12 text-center font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-          Why Choose Honeypot?
+          Why Choose Honeypot<span className="sr-only"> Bot</span>?
         </h2>
         <div className="flex gap-6 overflow-x-auto lg:grid lg:grid-cols-4 lg:overflow-visible">
           {features.map((feature) => (
