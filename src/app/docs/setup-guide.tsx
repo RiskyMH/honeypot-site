@@ -34,7 +34,7 @@ function RouteComponent() {
     <DocsSection title="Quick Start">
       <DocsStepList>
         <DocsStep step="1" title="Invite the bot">
-          Use the official invite link and select your server. <DocsLink href={DISCORD_BOT_INVITE_URL}>Open invite page</DocsLink>
+          Use the official invite link and select your server<span className="sr-only"> to add the Honeypot Bot</span>. <DocsLink href={DISCORD_BOT_INVITE_URL}>Open invite page</DocsLink>
         </DocsStep>
         <DocsStep step="2" title="Grant permissions">
           Honeypot needs Ban Members to work properly. Manage Channels is so it can create the honeypot channel on join.

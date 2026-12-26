@@ -2,8 +2,8 @@ export const DISCORD_BOT_CLIENT_ID = '1450060292716494940'
 
 export const DISCORD_INVITE_URL = 'https://discord.gg/w3RWy3mS86'
 export const DISCORD_INVITE_URL_ = 'https://honeypot.riskymh.dev/support'
-export const DISCORD_SERVER_URL = 'https://discord.com/servers/riskys-server-894705593087049729'
-// export const DISCORD_SERVER_URL = DISCORD_INVITE_URL_ // discord discoverability requirements are harsh with retention
+// export const DISCORD_SERVER_URL = 'https://discord.com/servers/riskys-server-894705593087049729'
+export const DISCORD_SERVER_URL = DISCORD_INVITE_URL_ // discord discoverability requirements are harsh with retention
 export const DISCORD_BOT_INVITE_URL = `https://discord.com/oauth2/authorize?client_id=${DISCORD_BOT_CLIENT_ID}`
 export const DISCORD_APP_DIRECTORY_URL = `https://discord.com/discovery/applications/${DISCORD_BOT_CLIENT_ID}`
 
