@@ -18,7 +18,7 @@ export const faqs = [
   {
     question: "Will it ban legitimate users?",
     answer:
-      "No. Honeypot only takes action on users who post in the dedicated honeypot channel. Legitimate users who follow server rules will never be affected.",
+      "No. Honeypot only takes action on users who post in the dedicated honeypot channel. Legitimate users who follow server rules shouldn't be affected.\n\nWhen it does take action, the user gets a DM by default explaining what happened. You can include an invite link in that DM so they can find their way back and learn how to recover their account.",
   },
   {
     question: "Can I customize the action (ban or kick)?",
@@ -65,7 +65,7 @@ export function FAQ() {
                   <AccordionTrigger className="text-left text-foreground hover:no-underline">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
+                  <AccordionContent className="text-muted-foreground whitespace-pre-wrap">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
