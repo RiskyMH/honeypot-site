@@ -40,7 +40,7 @@ function RouteComponent() {
         If your trap has an obvious name, bots may skip it entirely.
       </DocsP>
       <DocsChecklist>
-        <DocsChecklistItem>Use a mundane name like <DocsInlineCode>#general-chat</DocsInlineCode> or <DocsInlineCode>#welcome</DocsInlineCode>. Nothing easily blacklistable.</DocsChecklistItem>
+        <DocsChecklistItem>Use a mundane name like <DocsInlineCode>#log-archive</DocsInlineCode> or <DocsInlineCode>#curiosity</DocsInlineCode>. Nothing easily blacklistable.</DocsChecklistItem>
         <DocsChecklistItem>Enable the "Random Channel Name" (don't msg here style list) or "Chaos" (random letters) experiment to change it every day.</DocsChecklistItem>
       </DocsChecklist>
 
