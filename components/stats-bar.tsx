@@ -4,39 +4,32 @@ import { Users, Clock, ShieldAlert, ArrowUpRight, ArrowDownRight, CodeXml } from
 import { useStats } from "@/components/stats-context";
 import { STAT_FALLBACKS } from "@/lib/stats-format";
 import { DISCORD_BOT_INVITE_URL, DISCORD_INVITE_URL_, GITHUB_REPO_URL } from "@/lib/constants";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import NumberFlow from "@number-flow/react";
 
 
 export function StatValue({ value, fallback, isTop }: { value: number | null | undefined; fallback: string; isTop?: boolean }) {
-  const [showFallback, setShowFallback] = useState(value == null);
-  const [animating, setAnimating] = useState(false);
-  const prevValue = useRef(value);
+  const hasValue = value != null;
+  const [revealed, setRevealed] = useState(hasValue);
 
+  // Only the null -> number transition drives the slide-out/reveal timer.
+  // Keying on hasValue/revealed (instead of value) means subsequent live
+  // updates can't cancel the pending reveal and leave the stat stuck at
+  // opacity 0 (NumberFlow animates those updates itself).
   useEffect(() => {
-    if (value != null && prevValue.current == null) {
-      setAnimating(true);
-      const t = setTimeout(() => {
-        setShowFallback(false);
-        setAnimating(false);
-      }, 160);
-      prevValue.current = value;
-      return () => clearTimeout(t);
+    if (!hasValue) {
+      setRevealed(false);
+      return;
     }
-    if (value != null) {
-      prevValue.current = value;
-    }
-    if (value == null && prevValue.current != null) {
-      // reset if value goes back to null (should not happen after reveal, but keep consistent)
-      prevValue.current = value;
-      setShowFallback(true);
-    }
-  }, [value]);
+    if (revealed) return;
+    const t = setTimeout(() => setRevealed(true), 160);
+    return () => clearTimeout(t);
+  }, [hasValue, revealed]);
 
   return (
     <span className="inline-block relative h-[1.05em]">
-      <span className={`stat-slide ${animating ? "stat-slide-out" : "stat-slide-in"}`}>
-        {showFallback ? fallback : <NumberFlow value={value || 0} className={isTop ? "-mt-2" : ""} />}
+      <span className={`stat-slide ${hasValue && !revealed ? "stat-slide-out" : "stat-slide-in"}`}>
+        {revealed ? <NumberFlow value={value || 0} className={isTop ? "-mt-2" : ""} /> : fallback}
       </span>
     </span>
   );

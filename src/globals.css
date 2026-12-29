@@ -303,13 +303,13 @@
   -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
 
   /* 2. Link the animation to the horizontal scroll progress */
-  animation: fade-out linear;
+  animation: scroll-mask-fade linear;
   animation-timeline: scroll(x self);
   /* x = horizontal, self = this container */
 }
 
 /* 3. At the end of the scroll (100%), change the mask to solid black */
-@keyframes fade-out {
+@keyframes scroll-mask-fade {
   from {
     mask-image: linear-gradient(to right, black 85%, transparent 100%);
     -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
@@ -325,7 +325,6 @@
   display: inline-block;
   position: absolute;
   left: 0;
-  width: 100%;
   transition: transform 0.16s cubic-bezier(0.63,0.15,0.51,1.41), opacity 0.16s cubic-bezier(0.63,0.15,0.51,1.41);
 }
 
