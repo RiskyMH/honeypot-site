@@ -14,7 +14,7 @@ export const STAT_FALLBACKS = {
   guilds: "280k+",
   moderations: "2.2M+",
   members: "250M+",
-  last7dModerations: "70k+",
+  last7dModerations: "90k+",
   last7dEngagedGuilds: "20k+",
   githubStars: "375+",
 } as const;
